@@ -2,9 +2,9 @@
 
 ficha shows what your Claude Code sessions would cost at API prices. It breaks the cost down by message and by agent, totals it per project, and tracks token usage and how full the context window is. `watch` and `breakdown` update live as Claude works.
 
-The figures use Anthropic's list prices. If you pay per token, they should come close to your bill, apart from the few charges [ficha doesn't model](#how-ficha-prices-a-session). On a subscription, they show what the same work would cost through the API.
+The figures use Anthropic's list prices. If you pay per token, they should come close to your bill, apart from the few charges that [ficha doesn't model](#how-ficha-prices-a-session). On a subscription, they show what the same work would cost through the API.
 
-ficha only reads the transcripts Claude Code keeps on your machine. It makes no network requests and writes no files. It's an independent project, not affiliated with or endorsed by Anthropic.
+ficha only reads the transcripts that Claude Code keeps on your machine. It makes no network requests and writes no files. It's an independent project, not affiliated with or endorsed by Anthropic.
 
 <table>
   <tr>
@@ -27,7 +27,7 @@ ficha only reads the transcripts Claude Code keeps on your machine. It makes no 
 
    If it prints a line to add to your `PATH`, run that line and open a new terminal. [Install](#install) has the line for Windows and other ways to install.
 
-2. Go to a directory you've started Claude Code in, and look at its sessions:
+2. Go to a directory where you've started Claude Code, and look at its sessions:
 
    ```sh
    cd ~/code/my-project
@@ -46,11 +46,11 @@ ficha only reads the transcripts Claude Code keeps on your machine. It makes no 
 
    Press `?` for the keys and `q` to quit.
 
-If ficha says Claude Code has no sessions there, run it from the directory you started Claude Code in, not a subdirectory. [Troubleshooting](#troubleshooting) covers this and the other errors a first run can hit.
+If ficha says Claude Code has no sessions there, run it from the directory where you started Claude Code, not a subdirectory. [Troubleshooting](#troubleshooting) covers this and the other errors that you might see on a first run.
 
 ## Install
 
-Install ficha where Claude Code runs, since it reads the transcripts Claude Code keeps in that machine's home directory.
+Install ficha where Claude Code runs, since it reads the transcripts that Claude Code keeps in that machine's home directory.
 
 ficha runs on Linux, macOS and Windows, and CI tests all three. It has been checked against the transcripts of Claude Code 2.1.
 
@@ -112,11 +112,11 @@ ficha never checks for updates, because it makes no network requests. To hear ab
 
 If you script against `-f json` or `-f csv`, read the [release notes](https://github.com/bardisty/ficha/releases) before you upgrade. Before 1.0, a minor release can rename or remove keys.
 
-To uninstall, delete the binary, or with mise run `mise unuse -g github:bardisty/ficha`. If you set up shell completion, remove the completion file, or in PowerShell the `ficha completion` line from each `$PROFILE` you added it to. On Windows, also delete the `%LOCALAPPDATA%\Programs\ficha` folder and remove it from your user `PATH` in the Environment Variables window, which `rundll32 sysdm.cpl,EditEnvironmentVariables` opens. ficha writes nothing else.
+To uninstall, delete the binary. If you installed with mise, run `mise unuse -g github:bardisty/ficha` instead. If you set up shell completion, remove the completion file, or in PowerShell the `ficha completion` line from each `$PROFILE` you added it to. On Windows, also delete the `%LOCALAPPDATA%\Programs\ficha` folder and remove it from your user `PATH` in the Environment Variables window, which `rundll32 sysdm.cpl,EditEnvironmentVariables` opens. ficha writes nothing else.
 
 ## Usage
 
-ficha shows the sessions of the project you're in, so run it from the directory you started Claude Code in. To check on another project without leaving this one, add `-p` and that project's directory.
+ficha shows the sessions of the project you're in, so run it from the directory where you started Claude Code. To check on another project without leaving this one, add `-p` and that project's directory.
 
 | Command | Shows |
 | --- | --- |
@@ -271,7 +271,7 @@ The empty string starts a new line, in case your profile doesn't end with one. I
 
 </details>
 
-Claude project directory names start with `-`, so complete them with `--project-dir=<Tab>`. Without the `=`, the shell reads what you've typed as a flag.
+The names of Claude's project directories start with `-`, so complete them with `--project-dir=<Tab>`. Without the `=`, the shell reads what you've typed as a flag.
 
 ## Scripting
 
@@ -331,27 +331,27 @@ ficha does not model:
 - Web search, which Anthropic charges per search on top of the tokens.
 - Bedrock and Vertex billing. ficha recognizes their model IDs and prices them at Anthropic's first-party rates. Both platforms bill on their own terms, so treat the figures as a proxy.
 
-ficha prices unknown models at $3 input and $15 output per million tokens, and prints a warning naming the model so you know the number is a placeholder. It doesn't know their context window either, so Context shows the tokens alone and says the window is unknown. [Troubleshooting](#troubleshooting) says what to do about it. Claude Code writes the model `<synthetic>` on API-error lines. Those lines cost nothing and get no warning.
+ficha prices unknown models at $3 input and $15 output per million tokens, and prints a warning naming the model so you know that the number is a placeholder. It doesn't know their context window either, so Context shows the tokens alone and says the window is unknown. [Troubleshooting](#troubleshooting) says what to do about it. Claude Code writes the model `<synthetic>` on API-error lines. Those lines cost nothing and get no warning.
 
 Claude Code's transcript format is undocumented and can change between releases. ficha counts what it could not parse instead of guessing, so if the skip warnings or the `skipped_*` counters jump after a Claude Code update, that is the signal to file a bug.
 
 ## Privacy
 
-ficha only reads. It opens the transcripts Claude Code writes under `~/.claude/projects/`, or under `$CLAUDE_CONFIG_DIR/projects/` if you have set that variable. `CLAUDE_CONFIG_DIR` is Claude Code's own override, and ficha honors it so the two always agree on where sessions live. ficha makes no network requests, runs no subprocesses, and writes no files. Nothing in the non-test code imports `net/http` or `os/exec` or opens a file for writing.
+ficha only reads. It opens the transcripts that Claude Code writes under `~/.claude/projects/`, or under `$CLAUDE_CONFIG_DIR/projects/` if you have set that variable. `CLAUDE_CONFIG_DIR` is Claude Code's own override, and ficha honors it so the two always agree on where sessions live. ficha makes no network requests, runs no subprocesses, and writes no files. Nothing in the non-test code imports `net/http` or `os/exec` or opens a file for writing.
 
 Those transcripts contain your prompts and whatever code Claude read, so they are sensitive. The only thing that leaves your machine is what you choose to paste from ficha's output.
 
 ## Troubleshooting
 
-**"Claude Code has no sessions for …".** ficha looked in the wrong place. Run it from the directory you started Claude Code in, or pass that directory with `-p`. `-v` shows each place ficha looked. If the message ends in "yet", ficha found the project, but it holds no transcripts. Claude Code hasn't written one yet, or deleted them after 30 days, as described below.
+**"Claude Code has no sessions for …".** ficha looked in the wrong place. Run it from the directory where you started Claude Code, or pass that directory with `-p`. `-v` shows each place ficha looked. If the message ends in "yet", ficha found the project, but it holds no transcripts. Claude Code hasn't written one yet, or deleted them after 30 days, as described below.
 
-**"no Claude Code data in …".** ficha found no projects where it looked. Usually ficha runs somewhere Claude Code doesn't, such as outside the container or WSL install Claude Code runs in. Or `CLAUDE_CONFIG_DIR` points at the wrong folder. See [Install](#install).
+**"no Claude Code data in …".** ficha found no projects where it looked. Usually ficha runs somewhere Claude Code doesn't, such as outside the container or WSL install where Claude Code runs. Or `CLAUDE_CONFIG_DIR` points at the wrong folder. See [Install](#install).
 
 **History stops after 30 days.** Claude Code deletes transcripts older than that by default, through `cleanupPeriodDays` in `~/.claude/settings.json`. To keep more, raise it, as in `"cleanupPeriodDays": 365`. Don't use `0`. Current Claude Code rejects it, and older versions had [bugs](https://github.com/anthropics/claude-code/issues/59248) with it. Raising it doesn't bring back what's already been deleted.
 
 **"Warning: unknown model".** Your ficha predates that model's prices, so it's using placeholder rates. The warning names your version and links the releases page. [Upgrade](#upgrading-and-uninstalling) first. If the warning is still there afterwards, open a [pricing update issue](https://github.com/bardisty/ficha/issues/new?template=pricing_update.yml) with the model ID and the published rates, or send a PR. It's one catalog row plus tests, and [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-models-pricing) walks through it.
 
-**"Warning: … unparseable line(s) skipped".** Some transcript lines didn't match the format ficha knows, usually after a Claude Code update. `list`, `summary` and `global` name the affected sessions under `-v`. [File a bug](https://github.com/bardisty/ficha/issues/new?template=bug_report.yml) with your `claude --version`.
+**"Warning: … unparseable line(s) skipped".** Some transcript lines didn't match the format that ficha knows, usually after a Claude Code update. `list`, `summary` and `global` name the affected sessions under `-v`. [File a bug](https://github.com/bardisty/ficha/issues/new?template=bug_report.yml) with your `claude --version`.
 
 **You run Claude Code in WSL.** Use the Linux build inside WSL. [WSL](#wsl) covers reading a Windows install's sessions from there.
 
@@ -366,7 +366,7 @@ Then, inside tmux, run `tmux source-file ~/.tmux.conf`. The bindings need tmux 2
 
 **Colors are hard to read on a light background in tmux or screen.** ficha can't ask the terminal for its background there and assumes dark. Run `export COLORFGBG='0;15'` first, as [Color](#color) describes.
 
-**Frames and symbols come out garbled**, for example as `lqqqk` and `x`. Something between ficha and the screen isn't in UTF-8 mode, usually a tmux or screen client started under a non-UTF-8 locale, which is common in containers and over SSH. Pass `--ascii`. To fix the locale instead, set it, for example `LANG=C.UTF-8`, in the shell you start or attach tmux or screen from, or start them with `tmux -u` or `screen -U`. Setting `LANG` inside the session changes nothing.
+**Frames and symbols come out garbled**, for example as `lqqqk` and `x`. Something between ficha and the screen isn't in UTF-8 mode, usually a tmux or screen client started under a non-UTF-8 locale, which is common in containers and over SSH. Pass `--ascii`. To fix the locale instead, set it, for example `LANG=C.UTF-8`, in the shell where you start or attach tmux or screen, or start them with `tmux -u` or `screen -U`. Setting `LANG` inside the session changes nothing.
 
 **Tab prints `_get_comp_words_by_ref: command not found`, or completes file names.** bash-completion isn't loaded. Expand the bash block under [Shell completion](#shell-completion).
 
