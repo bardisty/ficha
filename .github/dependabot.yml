@@ -17,6 +17,13 @@ updates:
           - "github.com/NimbleMarkets/ntcharts*"
       go-modules:
         patterns: ["*"]
+    ignore:
+      # pflag 1.1 prints every bool flag in help as --name[=true|false],
+      # which runs ficha's flag lines past 80 columns. If another module
+      # needs pflag 1.1, go.mod takes it anyway, and TestHelpFitsHelpWidth
+      # fails on that PR.
+      - dependency-name: github.com/spf13/pflag
+        versions: [">= 1.1.0"]
 
   # Workflows pin actions by commit SHA; Dependabot bumps the SHA and the
   # trailing version comment together.
