@@ -387,7 +387,7 @@ func flagError(cmd *cobra.Command, err error) error {
 	switch typ := f.Value.Type(); {
 	case strings.HasPrefix(typ, "int") || strings.HasPrefix(typ, "uint"):
 		want = "must be a whole number"
-		if errors.Is(err, strconv.ErrRange) {
+		if outOfRange(typ, invalid.GetValue()) {
 			want = "is out of range"
 		}
 	case typ == "bool":
@@ -396,6 +396,24 @@ func flagError(cmd *cobra.Command, err error) error {
 		return usageError(err)
 	}
 	return usageErrorf("invalid --%s value %q: %s", f.Name, invalid.GetValue(), want)
+}
+
+// outOfRange reports whether value is a whole number too big or too small
+// for an integer flag of type typ, such as int, int8 or uint64. It parses
+// value again, the way pflag does, because pflag doesn't always pass
+// strconv's range error through.
+func outOfRange(typ, value string) bool {
+	unsigned := strings.HasPrefix(typ, "u")
+	// Plain int and uint leave no digits, and a bit size of 0 means the
+	// platform's.
+	bits, _ := strconv.Atoi(strings.TrimPrefix(strings.TrimPrefix(typ, "u"), "int"))
+	var err error
+	if unsigned {
+		_, err = strconv.ParseUint(value, 0, bits)
+	} else {
+		_, err = strconv.ParseInt(value, 0, bits)
+	}
+	return errors.Is(err, strconv.ErrRange)
 }
 
 // commandFlagHint names the commands that take the unknown flag cmd
