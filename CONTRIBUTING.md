@@ -144,10 +144,10 @@ Get the rates from [Anthropic's pricing page](https://platform.claude.com/docs/e
 
 Then add tests in `internal/pricing/pricing_test.go` for:
 
-- the exact ID (`claude-opus-5-5`),
-- a dated ID (`claude-opus-5-5-20260301`),
+- the exact ID (`claude-opus-5-6`),
+- a dated ID (`claude-opus-5-6-20261201`),
 - the `[1m]` long-context variant,
-- and a negative neighbor that must not resolve to the new row, such as `claude-opus-5-6` or `claude-opus-5-5-fast`. Add it to `TestUnlistedFamilyVersionsNeverResolve`.
+- and a negative neighbor that must not resolve to the new row, such as `claude-opus-5-7` or `claude-opus-5-6-fast`. Add it to `TestUnlistedFamilyVersionsNeverResolve`.
 
 The negative case matters. Prefix matching is how dated IDs find their row, and a sloppy prefix would silently price the next model in the family at the old rate.
 

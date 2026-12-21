@@ -355,7 +355,7 @@ In directories without Claude Code sessions, ficha exits with status 1 and write
 ficha parses Claude Code's JSONL transcripts and multiplies each message's token counts by the bundled Anthropic API list prices for that model. Prompt caching has separate rates for 5-minute cache writes, 1-hour cache writes, and cache reads. Cache reads are discounted steeply compared to standard input rates:
 
 - **90% off** on most models
-- **95% off** on Opus 5.5 and Sonnet 5.5
+- **95% off** on Opus 5.6, Opus 5.5, Sonnet 5.6, and Sonnet 5.5
 - **97.5% off** on Fable 5.2, Mythos 5.2, Fable 5.1, and Mythos 5.1
 
 The difference between what those cached tokens would have cost as fresh input and what they cost as cache reads is shown as **Savings**.
